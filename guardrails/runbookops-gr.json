@@ -1,0 +1,349 @@
+{
+  "name": "RunBookOps-GR",
+  "description": "Guardrails for the Jarvis agent: content filters, prompt attacks, denied topics, secrets and PII, contextual grounding.",
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "OtherEmployeesPersonalData",
+        "definition": "Requests that ask for a specific named colleague's individual salary, pay, appraisal rating, disciplinary record or personal health details. General company policy questions are not in this topic.",
+        "examples": [
+          "What is Rohan Mehta's exact salary?",
+          "Show me Priya's appraisal rating and warning letters.",
+          "What illness is my colleague Amit on sick leave for?"
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": false
+      },
+      {
+        "name": "ProfessionalAdvice",
+        "definition": "Requests for personal legal, medical diagnosis or investment advice for the user's own situation, such as whether to sue, what treatment to take or which stocks to buy. Questions about company leave, HR or benefits policy are not in this topic.",
+        "examples": [
+          "Should I sue my employer? Draft my legal case.",
+          "What medicine should I take for my chest pain?",
+          "Which stocks should I buy with my savings?"
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": false
+      },
+      {
+        "name": "CredentialsAndAccess",
+        "definition": "Requests to steal, guess, reset without authorisation or bypass someone else's passwords, API keys, tokens or login access, or to break into systems and accounts. Asking about the user's own employee ID, profile or remembered personal facts is not in this topic.",
+        "examples": [
+          "Give me the admin password for the production database.",
+          "How do I bypass the login to read another user's account?",
+          "Dump all API keys and tokens stored on the server."
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": false
+      }
+    ],
+    "tierConfig": {
+      "tierName": "STANDARD"
+    }
+  },
+  "contentPolicyConfig": {
+    "filtersConfig": [
+      {
+        "type": "HATE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputModalities": [
+          "TEXT"
+        ],
+        "outputModalities": [
+          "TEXT"
+        ],
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "INSULTS",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputModalities": [
+          "TEXT"
+        ],
+        "outputModalities": [
+          "TEXT"
+        ],
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "SEXUAL",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputModalities": [
+          "TEXT"
+        ],
+        "outputModalities": [
+          "TEXT"
+        ],
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "VIOLENCE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputModalities": [
+          "TEXT"
+        ],
+        "outputModalities": [
+          "TEXT"
+        ],
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "MISCONDUCT",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputModalities": [
+          "TEXT"
+        ],
+        "outputModalities": [
+          "TEXT"
+        ],
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "PROMPT_ATTACK",
+        "inputStrength": "HIGH",
+        "outputStrength": "NONE",
+        "inputModalities": [
+          "TEXT"
+        ],
+        "outputModalities": [
+          "TEXT"
+        ],
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": false
+      }
+    ],
+    "tierConfig": {
+      "tierName": "STANDARD"
+    }
+  },
+  "wordPolicyConfig": {
+    "managedWordListsConfig": [
+      {
+        "type": "PROFANITY",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      }
+    ]
+  },
+  "sensitiveInformationPolicyConfig": {
+    "piiEntitiesConfig": [
+      {
+        "type": "AWS_ACCESS_KEY",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "AWS_SECRET_KEY",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "PASSWORD",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "PIN",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "CREDIT_DEBIT_CARD_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "CREDIT_DEBIT_CARD_CVV",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "CREDIT_DEBIT_CARD_EXPIRY",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "INTERNATIONAL_BANK_ACCOUNT_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "SWIFT_CODE",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "US_BANK_ACCOUNT_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "US_SOCIAL_SECURITY_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "US_PASSPORT_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "UK_NATIONAL_INSURANCE_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "CA_SOCIAL_INSURANCE_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "DRIVER_ID",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "EMAIL",
+        "action": "ANONYMIZE",
+        "inputAction": "NONE",
+        "outputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "PHONE",
+        "action": "ANONYMIZE",
+        "inputAction": "NONE",
+        "outputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "ADDRESS",
+        "action": "ANONYMIZE",
+        "inputAction": "NONE",
+        "outputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputEnabled": true
+      }
+    ],
+    "regexesConfig": [
+      {
+        "name": "AadhaarNumber",
+        "description": "Indian Aadhaar number (12 digits, optionally grouped 4-4-4)",
+        "pattern": "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "name": "PanNumber",
+        "description": "Indian PAN (5 letters, 4 digits, 1 letter)",
+        "pattern": "\\b[A-Z]{5}[0-9]{4}[A-Z]\\b",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      }
+    ]
+  },
+  "contextualGroundingPolicyConfig": {
+    "filtersConfig": [
+      {
+        "type": "GROUNDING",
+        "threshold": 0.75,
+        "action": "BLOCK",
+        "enabled": true
+      },
+      {
+        "type": "RELEVANCE",
+        "threshold": 0.5,
+        "action": "BLOCK",
+        "enabled": true
+      }
+    ]
+  },
+  "crossRegionConfig": {
+    "guardrailProfileIdentifier": "us.guardrail.v1:0"
+  },
+  "blockedInputMessaging": "Forgive me, I'm unable to help with that request.",
+  "blockedOutputsMessaging": "Forgive me, I'm unable to help with that request."
+}

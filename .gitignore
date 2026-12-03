@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+chroma_db/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+data/
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.claude/settings.local.json
+.DS_Store

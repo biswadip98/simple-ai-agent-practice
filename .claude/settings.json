@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | grep -q '/src/agent/.*\\.py$' && cd \"$CLAUDE_PROJECT_DIR\" && uv run -q visualize >/dev/null 2>&1; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

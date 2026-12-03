@@ -1,0 +1,35 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "Phased LangGraph agent on local Ollama"
+authors = [
+    { name = "Biswadip Bhattacharjee", email = "biswadipbhattacharjee99@gmail.com" }
+]
+requires-python = "==3.12.*"
+dependencies = [
+    "boto3>=1.44.15",
+    "botocore[crt]>=1.44.15",
+    "ddgs>=9.16.1",
+    "langchain-aws>=1.10.0",
+    "langchain-chroma>=1.2.0",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-ollama>=1.1.0",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.2.24",
+    "mem0ai>=2.2.1",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+agent = "agent.main:run"
+visualize = "agent.visualize:run"
+ingest = "agent.rag:ingest"
+rag-eval = "agent.rag_eval:run"
+memory-check = "agent.memory_check:run"
+registration-check = "agent.registration_check:run"
+guardrail-check = "agent.guardrail_check:run"
+set-founder-passphrase = "agent.guardrails:set_founder_passphrase"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
